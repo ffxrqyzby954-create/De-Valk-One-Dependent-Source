@@ -4,7 +4,7 @@
 
 [Paper](One_Dependent_Source.pdf) · [LaTeX source](One_Dependent_Source.tex) · [Finite checks](check_source.py)
 
-AI-assisted research preprint. It has not undergone independent peer review.
+This preprint has not undergone independent peer review.
 
 ## De Valk’s Question 25
 

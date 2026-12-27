@@ -1,0 +1,230 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.08in,textheight=8.62in,centering]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{20,61,101}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Law}{\mathcal L}
+\newcommand{\tv}{\mathrm{TV}}
+\hypersetup{pdftitle={Every finitely dependent process is a block factor of a one-dependent process},pdfauthor={Zhouding Liu}}
+\title[Block factors of one-dependent processes]{Every finitely dependent process is a block factor of a one-dependent process}
+\author{Zhouding Liu}
+\address{Independent researcher}
+\date{December 27, 2026}
+\subjclass[2020]{Primary 60G10, 60G60. Secondary 37A35, 94A17}
+\keywords{Finite dependence, block factor, stationary process, random field,
+local representation, entropy}
+\begin{document}
+\begin{abstract}
+Every stationary two-dependent process can be read from adjacent pairs
+of a stationary one-dependent process. This answers Question~25 of
+de Valk. More generally, on the integer lattice with the maximum
+metric, a field of exact dependence range $m$ can be read from a
+field of range $r$ in a cube of side $m-r+1$, for $1\le r\le m$.
+The side length is optimal. The source can have independent uniform
+values on every set containing no complete cube. We give the exact
+finite-set laws and a sharp alphabet bound under a requirement on
+what can be learned from incomplete cubes.
+\end{abstract}
+\maketitle
+
+\section{Two adjacent sites}
+
+Call a process $m$-dependent if the observations on any two sets
+at distance greater than $m$ are independent. A $k$-block factor
+of $X$ has the form $Y_i=f(X_i,\ldots,X_{i+k-1})$ with a single
+measurable function $f$. Without further qualification we take
+the state spaces to be standard Borel. The source of a block factor
+is often required to be iid. That restriction rules out some
+one-dependent processes for every finite block length \cite{BGM,HL}.
+De Valk \cite[Question~25, p.~23]{V} asked whether there are
+two-dependent processes that cannot be obtained from adjacent pairs
+of a one-dependent process.
+
+\begin{theorem}\label{thm:pair}
+Every stationary two-dependent process $Y$ is a two-block factor
+of a stationary one-dependent process $X$. For $q$ possible output
+values, $q^2$ input values suffice.
+\end{theorem}
+\begin{proof}
+Identify the output alphabet with the cyclic group of order $q$.
+For a general standard Borel space use a Borel embedding in the
+circle group, inverting it on its image. Take iid uniform group
+elements $U_i$ independent of $Y$ and set
+\[
+          X_i=(U_i,Y_i-U_{i+1}).
+\]
+The second entry at $i$ plus the first at $i+1$ recovers $Y_i$.
+The construction commutes with shifts. The observations of $X$
+through time zero carry exactly the information in
+\[
+       (U_i)_{i\le0},\qquad (Y_i)_{i\le-1},\qquad Y_0-U_1 .
+\]
+The last variable is uniform and independent of the joint family
+consisting of $Y$ and all $U_i$ with $i\ne1$. The future from
+time two uses only $(Y_i,U_i)_{i\ge2}$, independent of the first
+two families together by two-dependence. This proves independence
+across each cut with one deleted site. For two interlaced finite
+sets at distance at least two, sort their union and split it each
+time the set changes. Successive applications of the cut property
+give mutual independence of the pieces. Approximation by finite
+sets finishes the proof.
+\end{proof}
+
+\section{How much of the range can a window remove?}
+
+For subsets of $\Z^d$ use the distance induced by the maximum norm.
+A field has exact range $m$ if it is $m$-dependent and fails to be
+$(m-1)$-dependent. Let $W=\{0,\ldots,k-1\}^d$, $K=k^d$, and put
+\[
+               I(A)=\{i\in\Z^d:i+W\subset A\}.
+\]
+A block factor with window $W$ reads $Y_i$ from $X_{i+W}$ by
+one rule at every site. In the next construction the conditional
+law of $X_A$ given the whole field $Y$ depends only on $Y_{I(A)}$.
+In particular, if even one site of a given window is missing,
+the part of the observation assigned to that window has a fixed
+distribution for every value of the output.
+
+\begin{theorem}\label{thm:cube}
+Let $m\ge r\ge1$ and $k=m-r+1$. Every stationary $m$-dependent
+field $Y$ on $\Z^d$ is a block factor with window $W$ of a
+stationary $r$-dependent field $X$. The latter may be chosen with
+the conditional law property above. If $Y$ takes $q$ values, $X$
+takes $q^K$ values and, for every finite $A$, conditional on $Y$
+the vector $X_A$ is uniform on a set of size
+\[
+                          q^{K|A|-|I(A)|}.
+\]
+If $Y$ has exact range $m$, no cube of smaller side works for
+any $r$-dependent source.
+\end{theorem}
+
+\begin{proof}
+Use the group in Theorem~\ref{thm:pair}. Independently at each
+site $i$, conditional on $Y$, choose a tuple $(S_{i,w})_{w\in W}$
+uniformly subject to
+\[
+                        \sum_{w\in W} S_{i,w}=Y_i .
+\]
+Specifically, choose $K-1$ independent uniform entries and use the
+equation to determine the last one. Any proper subtuple consists of
+independent uniform entries. Indeed if the determined entry is
+present, at least one unobserved uniform summand remains, and its
+translation preserves uniform measure. This also proves that the
+law is independent of the choice of the last entry. Set
+\[
+                      X_j=(S_{j-w,w})_{w\in W}.
+\]
+This is stationary and the sum recovers the output. For a finite
+set $A$, regroup its entries by their first index $i$. Each complete
+tuple contributes one equation. The other entries are independent
+uniform variables, independent also of the complete tuples. This
+proves both the conditional law assertion and the count.
+
+Suppose $A$ and $B$ are finite and at distance greater than $r$.
+A translate of $W$ contained in their union must be contained in
+one of them, since $W$ is connected by unit steps and $r\ge1$.
+Thus even a tuple with entries in both sets contributes only
+independent uniform entries. Conditional on $Y$ the two observations
+are independent, with respective laws depending only on $Y_{I(A)}$
+and $Y_{I(B)}$. For $i\in I(A)$ and $j\in I(B)$,
+\[
+  r<\operatorname{dist}(i+W,j+W)
+      =\max(0,\|i-j\|_\infty-k+1).
+\]
+Hence the two sets of indices are at distance greater than
+$r+k-1=m$. Independence follows on averaging over $Y$, and extends
+to arbitrary sets by cylinder approximation.
+
+Conversely a factor with a cube of side $l$ of any $r$-dependent
+field is $(r+l-1)$-dependent, by the same distance formula. This
+gives the lower bound on the side length.
+\end{proof}
+
+For example, apply Theorem~\ref{thm:pair} to the stationary
+two-dependent three-coloring of the line in \cite[Theorem~1]{HL}.
+It gives a one-dependent process on nine letters from which
+adjacent pairs read a proper three-coloring. This source cannot
+itself be a finite block factor of iid variables, since composition
+would give such a factor for the coloring \cite[Proposition~2]{HL}.
+
+\section{Information in a set of sites}
+
+For a finite alphabet the construction gives a formula for every
+finite observation. Let $H$ denote Shannon entropy, using the
+same logarithm throughout. Since $Y_{I(A)}$ is determined by $X_A$,
+the chain rule and Theorem~\ref{thm:cube} give
+\[
+           H(X_A)=H(Y_{I(A)})+(K|A|-|I(A)|)\log q.
+\]
+In particular the entropy per site increases by $(K-1)\log q$,
+as seen by taking larger and larger cubes. If the same rule is
+applied to two different laws of $Y$, giving $X$ and $X'$, then
+\[
+ \|\Law(X_A)-\Law(X'_A)\|_{\tv}
+   =\|\Law(Y_{I(A)})-\Law(Y'_{I(A)})\|_{\tv}.
+\]
+Indeed, the randomization from the complete outputs to the observed
+entries contracts total variation, as does the recovery map in
+the opposite direction.
+
+\begin{theorem}
+Suppose $Y$ is iid uniform on $q$ letters and is recovered with
+window $W$ from a finite-valued field $X$. Suppose also that for
+every finite $A$ the conditional law of $X_A$ given $Y$ depends
+only on $Y_{I(A)}$. Then for every finite $D$,
+\[
+                          H(X_D)\ge K|D|\log q .
+\]
+In particular at least $q^K$ letters are necessary. At equality
+in the alphabet bound the source is iid uniform.
+\end{theorem}
+\begin{proof}
+Fix $j$. There are $K$ windows containing $j$, with anchors in
+$J=j-W$. For any finite $A$ missing $j$, $I(A)$ misses $J$.
+The conditional law assumption and the iid hypothesis therefore
+make $Y_J$ independent of $X_A$. Enlarge $A$ to include every site
+other than $j$ in those $K$ windows. Given the enlarged observation,
+$X_j$ suffices to recover $Y_J$. Thus the conditional entropy of
+$X_j$ given the enlarged observation is at least $K\log q$.
+The same holds before enlargement. Summing over any ordering of
+$D$ proves the bound. With just $q^K$ letters every finite vector
+must attain its maximum possible entropy.
+\end{proof}
+
+The alphabet bound concerns the stated condition on incomplete
+observations. Without it the iid example could be read directly
+from one site. The range bound in Theorem~\ref{thm:cube} requires
+no such condition.
+
+\begin{thebibliography}{9}
+\bibitem{BGM}
+R. M. Burton, M. Goulet and R. Meester (1993).
+\href{https://doi.org/10.1214/aop/1176989014}{On 1-dependent processes
+and $k$-block factors}. \emph{Ann. Probab.} \textbf{21}, 2157--2168.
+\bibitem{HL}
+A. E. Holroyd and T. M. Liggett (2016).
+\href{https://doi.org/10.1017/fmp.2016.7}{Finitely dependent coloring}.
+\emph{Forum Math. Pi} \textbf{4}, e9.
+\bibitem{V}
+V. de Valk (1994).
+\href{https://ir.cwi.nl/pub/13206/13206D.pdf}{One-dependent processes:
+two-block-factors and non-two-block-factors}. CWI Tracts, Amsterdam.
+\end{thebibliography}
+\end{document}
